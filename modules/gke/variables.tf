@@ -146,7 +146,7 @@ variable "deletion_protection" {
 }
 
 variable "enable_csi_gcs_fuse" {
-  description = "Enable the GCS Fuse CSI Driver for HTC example"
+  description = "Enable the GCS Fuse CSI Driver"
   type        = bool
   default     = false
 }

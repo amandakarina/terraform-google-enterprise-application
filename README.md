@@ -34,11 +34,8 @@ The `examples/` directory contains end-to-end architectures demonstrating variou
 *   **[`examples/standalone_single_project_confidential_nodes`](/examples/standalone_single_project_confidential_nodes/)**: Simplified, rapid-evaluation sandbox environment deploying harness, GKE, fleetscope, and secure deployment pipelines in a single project with confidential nodes support for increased security.
 *   **[`examples/cymbal-bank`](/examples/cymbal-bank/)**: Deployment configurations for the microservices-based Cymbal Bank reference application on the internal developer platform.
 *   **[`examples/cymbal-shop`](/examples/cymbal-shop/)**: Deployment configurations for the web-based e-commerce Cymbal Shop reference application (including multi-tenant setup and [standalone single-project sandbox](/examples/cymbal-shop/standalone-single-project/)).
-*   **[`examples/multitenant-applications`](/examples/multitenant-applications/)**: Shows how to configure multi-tenant GKE clusters to safely co-host both Cymbal Bank and Cymbal Shop with strict team namespace and scope isolation.
 *   **[`examples/agent`](/examples/agent/)**: Deploys an LLM-based agent application utilizing the platform infrastructure.
 *   **[`examples/llm-model`](/examples/llm-model/)**: Demonstrates secure machine learning and LLM model deployment pipelines.
-*   **[`examples/hpc`](/examples/hpc/)**: High-Performance Computing (HPC) setups showcasing financial Monte Carlo simulation and AI/TensorFlow training on GPUs.
-*   **[`examples/htc`](/examples/htc/)**: High-Throughput Computing (HTC) configurations utilizing GKE and Kueue to orchestrate batch and queue jobs.
 *   **[`examples/cluster-multicluster-discovery`](/examples/cluster-multicluster-discovery/)**: Explains multi-cluster service discovery setups for decentralized GKE Fleets.
 
 ### Pre-requisites
@@ -62,7 +59,6 @@ Define app-specific resources, such as application CI/CD pipeline specifications
 | Hello World               | [examples/default-example/5-appinfra](/examples/default-example/5-appinfra) | [examples/default-example/6-appsource](/examples/default-example/6-appsource) |
 | Cymbal Bank               | [examples/cymbal-bank/5-appinfra](/examples/cymbal-bank/5-appinfra)   | [examples/cymbal-bank/6-appsource](/examples/cymbal-bank/6-appsource)   |
 | Cymbal Shop               | [examples/cymbal-shop/5-appinfra](/examples/cymbal-shop/5-appinfra)   | [examples/cymbal-shop/6-appsource](/examples/cymbal-shop/6-appsource)   |
-| Cymbal Bank + Cymbal Shop | [examples/multitenant-applications/5-appinfra](/examples/multitenant-applications/5-appinfra) | [examples/multitenant-applications/6-appsource](/examples/multitenant-applications/6-appsource) |
 
 ### Hello World Example
 
@@ -85,30 +81,6 @@ The application is a web-based e-commerce app where users can browse items, add 
 In the developer platform, it is deployed into a single namespace/fleet scope (`cymbalshops`). All the 11 microservices that build this application are deployed through a single `admin` project using Cloud Deploy. This means only one `skaffold.yaml` file is required to deploy all services.
 
 For more information about the Cymbal Shop application, please visit [microservices-demo repository](https://github.com/GoogleCloudPlatform/microservices-demo/tree/v0.10.5). For a standalone single-project sandbox environment, see [`examples/cymbal-shop/standalone-single-project`](/examples/cymbal-shop/standalone-single-project/).
-
-### [Multitenant Applications Example](./examples/multitenant-applications)
-
-This example demonstrates the modifications necessary to deploy two separate applications in the cluster: `cymbal-bank` and `cymbal-shop`. `cymbal-bank` microservices are deployed across different namespaces to represent different teams, and each microservice has its own `admin` project hosting its CI/CD pipeline. `cymbal-shop` microservices are deployed into a single namespace, with all pipelines in a single `admin` project. See the 4-appfactory [terraform.tfvars](./examples/multitenant-applications/4-appfactory/terraform.tfvars) for more details.
-
-## HPC Use Cases
-
-In the `examples/hpc` directory, you will find code samples and detailed instructions for provisioning two distinct use cases utilizing `Kueue` to efficiently manage batch jobs across multiple teams within the developer platform.
-
-### Use Cases
-
-#### 1. Monte Carlo Financial Analysis
-
-This use case demonstrates how to implement simulation for financial analysis. The example includes setup instructions to get started with running high-performance calculation batch jobs.
-
-#### 2. AI Training on GKE Using GPU and TensorFlow
-
-This use case showcases the process of training AI models using Google Kubernetes Engine (GKE) with GPU support and TensorFlow. The documentation provides guidance on configuring the environment and creating machine learning training jobs.
-
-## Team Structure
-
-Each team, namely **hpc-team-a** and **hpc-team-b**, operates within their own dedicated tenants, infrastructure projects, and environments for executing their applications. The shared resources between the two teams are the cluster created in `2-multitenant` (managed by GKE modules) and Kueue's [ClusterQueue](https://kueue.sigs.k8s.io/docs/concepts/cluster_queue/):
-
-For a more detailed guide on how to set up and deploy these use cases, refer to the code and instructions provided in the `examples/hpc` directory.
 
 ## Contributing
 

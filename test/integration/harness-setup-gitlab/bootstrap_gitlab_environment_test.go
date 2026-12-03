@@ -105,8 +105,6 @@ func TestBootstrapGitlabVM(t *testing.T) {
 		"userservice-i-r",
 		"cymbalshop-i-r",
 		"hello-world-i-r",
-		"hpc-team-a-i-r",
-		"hpc-team-b-i-r",
 		"capital-agent-i-r",
 		"llamma-model-i-r",
 		// 5-appinfra repositories
@@ -199,13 +197,10 @@ func TestBootstrapGitlabVM(t *testing.T) {
 
 	// Print tfvars to output for debug
 	printFiles := []string{
-		"../../../examples/multitenant-applications/4-appfactory/terraform.tfvars",
 		"../../../examples/agent/4-appfactory/terraform.tfvars",
 		"../../../examples/agent/5-appinfra/agent/capital-agent/envs/shared/terraform.tfvars",
 		"../../../examples/llm-model/4-appfactory/terraform.tfvars",
 		"../../../examples/llm-model/5-appinfra/llm-model/llamma-model/envs/shared/terraform.tfvars",
-		"../../../examples/multitenant-applications/5-appinfra/cymbal-bank/accounts-contacts/envs/shared/terraform.tfvars",
-		"../../../examples/multitenant-applications/5-appinfra/cymbal-shop/cymbalshop/envs/shared/terraform.tfvars",
 		"../../../examples/cymbal-bank/standalone-single-project/terraform.tfvars",
 		"../../../examples/cymbal-shop/standalone-single-project/terraform.tfvars",
 	}

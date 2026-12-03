@@ -34,7 +34,7 @@ By default, this module assigns the `egress-internet` network tag to all cluster
 | deletion\_protection | Whether or not to allow Terraform to destroy the cluster. | `bool` | `true` | no |
 | enable\_confidential\_nodes | An optional flag to enable confidential node config. | `bool` | `false` | no |
 | enable\_csi\_filestore | Enable the Filestore CSI Driver | `bool` | `true` | no |
-| enable\_csi\_gcs\_fuse | Enable the GCS Fuse CSI Driver for HTC example | `bool` | `false` | no |
+| enable\_csi\_gcs\_fuse | Enable the GCS Fuse CSI Driver | `bool` | `false` | no |
 | env | The environment to prepare (ex. development) | `string` | n/a | yes |
 | folder\_id | Folder ID | `string` | n/a | yes |
 | kubernetes\_version | The Kubernetes version of the masters. If set to 'latest' it will pull latest available version in the selected region. | `string` | `null` | no |

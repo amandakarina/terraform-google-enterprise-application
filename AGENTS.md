@@ -14,7 +14,7 @@ The blueprint extends the foundational security practices of the [Enterprise Fou
 *   **Automate Multi-Tenant Platform Provisioning**: Provide isolated environments across development, non-production, and production.
 *   **Decouple Infrastructure and Application Lifecycles**: Strict separation of duties between Cloud Platform teams and Application teams.
 *   **Enforce Security Guardrails by Default**: Zero-trust networking, Private Service Connect (PSC), VPC Service Controls (VPC-SC), OPA/Gatekeeper Policy Controller, and Binary Authorization.
-*   **Support Diverse Workloads**: Microservices, GenAI / LLM agents, High-Performance Computing (HPC), High-Throughput Computing (HTC), and multi-cluster topologies.
+*   **Support Diverse Workloads**: Microservices, GenAI / LLM agents, and multi-cluster topologies.
 
 ---
 
@@ -52,20 +52,14 @@ terraform-google-enterprise-application/
 │   ├── private_install_manifest/   # Manifest mirroring to internal Artifact Registry
 │   ├── binary-authz-build-image/   # Binary Authorization attestation builder
 │   ├── standalone-harness/         # Single-project / standalone testing harness
-│   ├── nat/                        # Cloud NAT router configuration
-│   ├── hpc-ai-training-infra/      # HPC AI/ML GPU training infrastructure
-│   ├── hpc-monte-carlo-infra/      # HPC Monte Carlo financial batch infrastructure
-│   └── htc-infra/                  # HTC batch orchestration with Kueue & Parallelstore
+│   └── nat/                        # Cloud NAT router configuration
 ├── examples/                       # End-to-end reference implementations
 │   ├── default-example/            # Baseline 3-tier multi-project app deployment (stages 4-6)
 │   ├── standalone_single_project_confidential_nodes/ # Single project with Confidential VMs
 │   ├── cymbal-bank/                # Full banking microservices architecture (Bank of Anthos)
 │   ├── cymbal-shop/                # E-commerce microservices demo (multi-tenant & standalone single-project)
-│   ├── multitenant-applications/   # Multi-tenancy co-hosting Cymbal Bank & Cymbal Shop
 │   ├── agent/                      # GenAI / LLM agent with HPA and Gateway API
 │   ├── llm-model/                  # Secure ML/LLM model serving pipeline
-│   ├── hpc/                        # HPC Monte Carlo and AI GPU training use cases
-│   ├── htc/                        # HTC batch scheduling with Kueue and Parallelstore
 │   └── cluster-multicluster-discovery/ # Multi-cluster service discovery across fleets
 ├── helpers/                        # Auxiliary developer and operator tools
 │   └── eab-deployer/               # Go CLI to automate and sequence multi-stage deployments
